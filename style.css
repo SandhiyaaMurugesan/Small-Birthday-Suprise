@@ -1,0 +1,449 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+  overflow: hidden;
+  /* Smooth gradient animation for the background */
+  background: linear-gradient(-80deg, #050505, #680830, #5c0e11, #481d11);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+/* HIS IMAGE ON HAPPY BIRTHDAY SLIDE */
+/* Slide 2 – Background image behind text */
+/* ===== PAGE 2 EXACT DESIGN ===== */
+.page2 {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at top, #7b1035, #2b0014);
+  display: flex;  
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 40px;
+}
+
+/* Edwin Image */
+.edwin-img {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  height: 75%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(0,0,0,0.6));
+}
+
+@media (max-width: 768px) {
+
+  .page2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .edwin-img {
+    position: relative;   /* KEY FIX */
+    left: 0;
+    bottom: 0;
+    height: 240px;
+    margin-bottom: 20px;
+  }
+
+  .page2-text {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+  }
+
+  .page2-text h1 {
+    font-size: 1.9rem;
+  }
+
+  .page2-text p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Center text */
+.page2-text {
+  text-align: center;
+  max-width: 600px;
+  z-index: 2;
+}
+
+.page2-text h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.page2-text p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Button */
+.page2-text button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #c2185b;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.page2-text button:hover {
+  transform: scale(1.1);
+}
+
+/* Floating hearts background */
+.page2::before {
+  content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+  position: absolute;
+  inset: 0;
+  font-size: 2rem;
+  opacity: 0.08;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  animation: floatHearts 12s linear infinite;
+}
+
+/* Center heart */
+.center-heart {
+  position: absolute;
+  top: 10%;
+  font-size: 4rem;
+  animation: pulse 1.5s infinite;
+  z-index: 3;
+}
+
+/* Animations */
+@keyframes floatHearts {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* SLIDES */
+.slide {
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: white;
+  position: relative;
+  padding: 20px;
+}
+
+.slide.active {
+  display: flex;
+}
+
+/* TEXT */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5); /* Makes text pop */
+}
+
+p {
+  font-size: 1.3rem;
+  max-width: 800px;
+  line-height: 1.6;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* BUTTON */
+button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.9);
+  color: #ff4b6e;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* BIG HEART */
+.heart {
+  font-size: 6rem;
+  animation: pulse 1.5s infinite;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+/* ================= SLIDE 2 – DESKTOP VIEW FIX ON MOBILE ================= */
+@media (max-width: 900px) {
+
+  .page2 {
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .edwin-img {
+    position: relative;     /* VERY IMPORTANT */
+    left: 0;
+    bottom: 0;
+
+    height: auto;
+    width: 70%;
+    max-width: 280px;
+
+    margin-bottom: 20px;
+  }
+
+  .page2-text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .page2-text h1 {
+    font-size: 2rem;
+  }
+
+  .page2-text p {
+    font-size: 1.05rem;
+  }
+}
+
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* VIDEO */
+/* VIDEO – Bigger Version */
+video {
+  width: 90%;          /* increase width */
+  max-width: 600px;    /* bigger max size */
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(255,0,100,0.8);
+  border: 3px solid #fff;
+}
+
+
+/* RING */
+.ring {
+  font-size: 5rem;
+  animation: shine 2s infinite;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+@keyframes shine {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* FLYING HEARTS */
+.flying-heart {
+  position: absolute;
+  bottom: -50px;
+  animation: fly 6s linear infinite;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+@keyframes fly {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* BACKGROUND GRADIENT ANIMATION */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* ================= LETTER BOX – SLIDE 3 ================= */
+/* .page3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+} */
+
+/* Letter paper */
+.letter-box {
+  background: url("image2.png") no-repeat center;
+  background-size: contain;   /* IMPORTANT – keeps full paper */
+  width: 700px;
+  min-height: 650px;
+
+  padding: 120px 80px;        /* space so text stays inside paper */
+  text-align: center;
+
+  /* depth */
+  box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+}
+
+/* Text like written on paper */
+.letter-box h1,
+.letter-box p {
+  margin-top: 30px;
+  color: #000;
+  text-shadow: none;
+}
+/* Move title slightly to the left */
+.letter-box h1 {
+  font-size:250%;
+  text-align: left;
+  margin-left: 120px;   /* adjust: 20–50px as you like */
+}
+
+/* Paragraph spacing */
+.letter-box p {
+  font-size: 1.15rem;
+  line-height: 2.5;
+}
+
+/* Button */
+.letter-box button {
+  margin-top: 30px;
+  background: #000;
+  color: #fff;
+}
+/* ================= LETTER BOX – SLIDE 5 ================= */
+
+/* ================= SLIDE 5 LAYOUT ================= */
+
+.page5 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main layout */
+.page5-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1100px;
+}
+
+/* Left image */
+.page5-img {
+  width: 420px;
+  max-width: 45vw;
+  filter: drop-shadow(0 0 25px rgba(255, 105, 135, 0.4));
+}
+
+/* Right text */
+.page5-content {
+  max-width: 500px;
+  text-align: left;
+}
+
+/* Text colors (from previous step) */
+.page5-content h1 {
+  color: #fbfbfb;
+}
+
+.page5-content p {
+  color: #f7f4f5;
+  line-height: 1.7;
+}
+
+/* Button */
+.page5-content button {
+  margin-top: 25px;
+  background: #000;
+  color: #fff;
+}
+@media (max-width: 768px) {
+
+  .page3 {
+    padding: 8px;
+  }
+
+  .letter-box {
+    width: 96vw;
+    aspect-ratio: 3 / 4;    /* PERFECT mobile paper ratio */
+
+    padding: 55px 24px 35px;
+    background-size: cover;
+  }
+
+  .letter-box h1 {
+    font-size: 1.3rem;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .letter-box p {
+    font-size: 0.95rem;
+    line-height: 3.6;
+  }
+
+  .letter-box button {
+    font-size: 0.9rem;
+    padding: 9px 20px;
+  }
+
+}
+/* ================= SLIDE 5 – MOBILE FIX ================= */
+@media (max-width: 768px) {
+
+  .page5 {
+    padding: 20px;
+  }
+
+  .page5-wrapper {
+    flex-direction: column;   /* stack image & text */
+    gap: 30px;
+    text-align: center;
+  }
+
+  .page5-img {
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .page5-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .page5-content h1 {
+    font-size: 2rem;
+  }
+
+  .page5-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+}

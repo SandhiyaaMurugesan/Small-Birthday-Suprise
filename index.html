@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Surprise ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <section class="slide page1 active">
+        <h1>A Small Surprise From Me💌 </h1>
+        <p>Something special… just for you ❤️</p>
+        <button onclick="nextSlide()"> Let's Celebrate this Special day🎉 </button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="slide page2">
+        <!-- Floating heart center -->
+
+
+        <!-- Image on left -->
+        <img src="image.png" alt="Edwin" class="edwin-img">
+
+        <!-- Text content -->
+        <div class="page2-text">
+            <h1>Happy Birthday Edwin 🎂🥂</h1>
+            <p>
+                Just wanted to say you deserve all the happiness
+                in the world today and always ❤️
+            </p>
+            <button onclick="nextSlide()">A Little Secret 💌</button>
+        </div>
+    </section>
+
+
+    <!-- PAGE 3 -->
+    <!-- PAGE 3 -->
+    <!-- PAGE 3 -->
+    <section class="slide page3">
+        <div class="letter-box">
+            <h1 id="love-title"></h1>
+            <div class="letter-content">
+                <p id="love-text"></p>
+            </div>
+            <button id="surprise-btn" onclick="nextSlide()" style="display:none;">
+                Guess What’s Next 💕
+            </button>
+        </div>
+    </section>
+
+
+    <script>
+const title = "Little Love Note 💖";
+const text = `I can’t stop thinking about you.
+Every little thing about you makes me smile.
+I think I’m in love with you.
+I’ll be waiting for you, and I’m ready to fight for you.
+No matter what life brings, I won’t ever leave you.
+And I love you… just the way you are ❤️`;
+
+function typeWriter(el, content, speed, done) {
+  let i = 0;
+  function type() {
+    if (i < content.length) {
+      let ch = content[i] === "\n" ? "<br>" : content[i];
+      el.innerHTML += ch;
+      i++;
+      setTimeout(type, speed);
+    } else if (done) done();
+  }
+  type();
+}
+
+typeWriter(
+  document.getElementById("love-title"),
+  title,
+  90,
+  () => {
+    typeWriter(
+      document.getElementById("love-text"),
+      text,
+      35,
+      () => {
+        document.getElementById("surprise-btn").style.display = "inline-block";
+      }
+    );
+  }
+);
+</script>
+
+
+
+
+    <!-- PAGE 4 -->
+    <section class="slide page4">
+        <h1> I Just Want to Hold Your Hand ❤️ Can I?</h1>
+        <video autoplay muted loop>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button onclick="nextSlide()">Are You Ready? 💞</button>
+    </section>
+
+
+    <!-- PAGE 5 -->
+    <!-- PAGE 5 -->
+    <section class="slide page5">
+        <div class="page5-wrapper">
+
+            <!-- LEFT IMAGE -->
+            <img src="image3.png" alt="Proposal" class="page5-img">
+
+            <!-- RIGHT CONTENT -->
+            <div class="page5-content">
+                <div class="ring"></div>
+
+                <h1>Will You Be Mine? ❤️</h1>
+
+                <p>
+                    Let’s grow together, hand in hand.<br>
+                    Turning little moments into forever,<br>
+                    And making memories that never fade.
+                </p>
+
+                <!-- <button onclick="alert('You just made me the happiest person alive 💖')">
+                YES 💕
+            </button> -->
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <script>
+        let current = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function nextSlide() {
+            slides[current].classList.remove("active");
+            current++;
+            slides[current].classList.add("active");
+        }
+
+        /* Flying hearts */
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "flying-heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 30 + 15 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 300);
+    </script>
+
+</body>
+
+</html>
